@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Gift For Odra ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Awan -->
+    <div class="cloud cloud1">☁️</div>
+    <div class="cloud cloud2">☁️</div>
+
+    <!-- Bintang -->
+    <div class="stars">
+        ✦ ✦ ✦ ✦ ✦ ✦ ✦
+    </div>
+
+    <!-- Lock Screen -->
+    <section id="lockPage" class="page active">
+
+        <h1>Odra sayanggg ♡</h1>
+
+        <p>Enter our special date 💗</p>
+
+        <div class="lock-box">
+
+            <div class="lock-icon">
+                🔒
+            </div>
+
+            <input
+            type="password"
+            id="pinInput"
+            placeholder="25426">
+
+            <button onclick="checkPin()">
+                Unlock ♡
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+    </section>
+
+    <!-- Play Page -->
+    <section id="playPage" class="page">
+
+        <h1>Yayyy 💗</h1>
+
+        <p>You unlocked our little world 🌷</p>
+
+        <button id="playBtn">
+            ♡ PLAY ♡
+        </button>
+
+    </section>
+
+    <!-- Block Blast -->
+    <section id="gamePage" class="page">
+
+        <h1>Mini Block Blast 🎮</h1>
+
+        <p>Fill the board to continue 💗</p>
+
+        <div id="board">
+
+        </div>
+
+        <button id="nextBtn">
+            Next ♡
+        </button>
+
+    </section>
+
+    <!-- Question Page -->
+    <section id="questionPage" class="page">
+
+        <h1>
+            Kamu sayang aku gaaa??? 🥹💗
+        </h1>
+
+        <div class="choices">
+
+            <button class="wrong">
+                Engga
+            </button>
+
+            <button class="wrong">
+                Sayang
+            </button>
+
+            <button id="correct">
+                Sayang banget 💕
+            </button>
+
+        </div>
+
+        <p id="answerMessage"></p>
+
+    </section>
+
+    <!-- Heart Page -->
+    <section id="heartPage" class="page">
+
+        <div class="popup">
+
+            <h2>
+                Karena kamu sayang aku,
+                kamu boleh pencet ini yaa 🥹💗
+            </h2>
+
+            <button id="heartBtn">
+                ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Letter -->
+    <section id="letterPage" class="page">
+
+        <h1>
+            For Odra ♡
+        </h1>
+
+        <div id="letter">
+
+        </div>
+
+    </section>
+
+    <!-- Ending -->
+    <section id="endingPage" class="page">
+
+        <h1>
+            Happy Birthday, Odra ♡
+        </h1>
+
+        <p>
+            Thank you for being born 🌷
+        </p>
+
+    </section>
+
+    <script src="script.js"></script>
+    <script src="letter.js"></script>
+    <script src="effects.js"></script>
+
+</body>
+</html>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Comic Sans MS', sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(
+    135deg,
+    #ffd6e7,
+    #d6e8ff,
+    #fff2b3,
+    #e7d8ff
+    );
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+.page{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.page.active{
+    display:flex;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    text-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+p{
+    color:white;
+    margin-top:10px;
+}
+
+.lock-box,
+.popup{
+    margin-top:25px;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+input{
+    width:250px;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:20px;
+    text-align:center;
+    margin-top:20px;
+    font-size:1rem;
+}
+
+button{
+    margin-top:20px;
+    border:none;
+    background:#ff9ec8;
+    color:white;
+    padding:15px 30px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:1rem;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#playBtn{
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+#board{
+    width:300px;
+    height:300px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+    margin-top:30px;
+}
+
+.block{
+    background:white;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.block:hover{
+    transform:scale(1.05);
+}
+
+.choices{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:25px;
+}
+
+#heartBtn{
+    font-size:3rem;
+    background:none;
+}
+
+#letter{
+    max-width:700px;
+    background:rgba(255,255,255,.35);
+    padding:30px;
+    border-radius:30px;
+    color:white;
+    line-height:2;
+    overflow:auto;
+}
+
+.cloud{
+    position:absolute;
+    font-size:50px;
+    opacity:.7;
+}
+
+.cloud1{
+    top:10%;
+    left:-100px;
+    animation:cloudMove 18s linear infinite;
+}
+
+.cloud2{
+    top:70%;
+    left:-200px;
+    animation:cloudMove 25s linear infinite;
+}
+
+@keyframes cloudMove{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(140vw);
+    }
+}
+
+.stars{
+    position:absolute;
+    top:5%;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:1.2rem;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:.4;
+    }
+}
+
+#nextBtn{
+    display:none;
+}
+
+#answerMessage{
+    margin-top:20px;
+    font-size:1.2rem;
+}
+
+#endingPage p{
+    font-size:1.3rem;
+}
+
+// =====================
+// PAGE CONTROL
+// =====================
+
+const pages = document.querySelectorAll(".page");
+
+function showPage(id){
+    pages.forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// =====================
+// PIN LOCK
+// =====================
+
+function checkPin(){
+    const pin = document.getElementById("pinInput").value;
+    const msg = document.getElementById("message");
+
+    if(pin === "25426"){
+        showPage("playPage");
+    }else{
+        msg.innerText = "hmm coba inget lagi tanggal spesial kitaa 🤭💗";
+    }
+}
+
+// =====================
+// PLAY BUTTON
+// =====================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    document.getElementById("playBtn").onclick = () => {
+        showPage("gamePage");
+        createBoard();
+    };
+
+    document.getElementById("nextBtn").onclick = () => {
+        showPage("questionPage");
+    };
+
+    setupQuestion();
+
+});
+
+// =====================
+// MINI BLOCK BLAST (SIMPLE)
+// =====================
+
+let filled = 0;
+const maxBlocks = 25;
+
+function createBoard(){
+    const board = document.getElementById("board");
+    board.innerHTML = "";
+    filled = 0;
+
+    for(let i=0;i<maxBlocks;i++){
+        const block = document.createElement("div");
+        block.classList.add("block");
+
+        block.onclick = () => {
+            if(!block.classList.contains("filled")){
+                block.classList.add("filled");
+                block.style.background = randomColor();
+                filled++;
+
+                if(filled === maxBlocks){
+                    document.getElementById("nextBtn").style.display = "block";
+                }
+            }
+        };
+
+        board.appendChild(block);
+    }
+}
+
+function randomColor(){
+    const colors = ["#ffd6e7","#d6e8ff","#fff2b3","#e7d8ff","#d7ffe8"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+// =====================
+// QUESTION PAGE
+// =====================
+
+function setupQuestion(){
+    const wrongBtns = document.querySelectorAll(".wrong");
+    const correctBtn = document.getElementById("correct");
+    const msg = document.getElementById("answerMessage");
+
+    wrongBtns.forEach(btn => {
+        btn.onclick = () => {
+            msg.innerText = "❌ xixii bukan itu jawabannya 😭💗";
+        };
+    });
+
+    correctBtn.onclick = () => {
+        showPage("heartPage");
+    };
+}
+
+// =====================
+// HEART BUTTON
+// =====================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const heartBtn = document.getElementById("heartBtn");
+
+    if(heartBtn){
+        heartBtn.onclick = () => {
+            showPage("letterPage");
+            startLetter();
+        };
+    }
+
+// =====================
+// SURAT UNTUK ODRA
+// =====================
+
+const letterText = `
+odra sayanggg ♡
+
+aku ga tau harus mulai dari mana sebenernya...
+
+tapi aku cuma mau bilang makasih yaa.
+makasih udah hadir di hidup aku.
+
+aku mungkin ga selalu jadi orang yang sempurna buat kamu,
+aku juga kadang suka aneh, suka overthinking, suka mikir macem-macem sendiri...
+
+tapi satu hal yang pasti,
+aku selalu sayang kamu, dari hal paling kecil sampai paling besar.
+
+kalo suatu saat kamu capek,
+kalo kamu lagi ngerasa ga baik-baik aja,
+aku harap kamu inget kalau kamu ga sendirian ya.
+
+aku ada di sini,
+walaupun mungkin ga selalu keliatan, tapi aku selalu peduli.
+
+dan hari ini...
+aku cuma pengen kamu senyum.
+
+happy birthday yaa odra sayanggg ♡
+
+makasih udah lahir ke dunia ini.
+makasih udah jadi kamu.
+
+aku harap kamu selalu dikelilingi hal-hal baik,
+dan selalu punya alasan buat bertahan.
+
+aku sayang kamu. beneran.
+
+— dari aku, yang selalu mikirin kamu
+`;
+
+let i = 0;
+
+function startLetter(){
+    const container = document.getElementById("letter");
+    container.innerHTML = "";
+
+    i = 0;
+
+    typeLetter(container);
+}
+
+function typeLetter(container){
+    if(i < letterText.length){
+        container.innerHTML += letterText[i];
+        i++;
+
+        setTimeout(() => typeLetter(container), 35);
+    }else{
+        container.innerHTML += "<br><br>💗";
+    }
+}// =====================
+// EFFECTS (CONFETTI + HEARTS)
+// =====================
+
+// floating hearts background
+function spawnHeart(){
+    const heart = document.createElement("div");
+    heart.innerText = "💗";
+
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    heart.style.pointerEvents = "none";
+    heart.style.zIndex = "9999";
+    heart.style.transition = "all 5s linear";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.style.top = "-10vh";
+        heart.style.opacity = "0";
+    }, 100);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+// hearts loop
+setInterval(spawnHeart, 300);
+
+// simple confetti
+function spawnConfetti(){
+    const conf = document.createElement("div");
+
+    const colors = ["#ff9ec8","#ffd6e7","#d6e8ff","#fff2b3","#d7ffe8"];
+
+    conf.innerText = "✨";
+    conf.style.position = "fixed";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.top = "-10vh";
+    conf.style.fontSize = "14px";
+    conf.style.color = colors[Math.floor(Math.random()*colors.length)];
+    conf.style.pointerEvents = "none";
+    conf.style.zIndex = "9999";
+
+    document.body.appendChild(conf);
+
+    setTimeout(() => {
+        conf.style.top = "100vh";
+        conf.style.transition = "5s linear";
+    }, 100);
+
+    setTimeout(() => {
+        conf.remove();
+    }, 5000);
+}
+
+// confetti loop
+setInterval(spawnConfetti, 400);
+
+// click sparkle
+document.addEventListener("click", (e) => {
+    const spark = document.createElement("div");
+    spark.innerText = "💫";
+
+    spark.style.position = "fixed";
+    spark.style.left = e.clientX + "px";
+    spark.style.top = e.clientY + "px";
+    spark.style.fontSize = "12px";
+    spark.style.pointerEvents = "none";
+    spark.style.transition = "0.8s ease";
+    spark.style.zIndex = "9999";
+
+    document.body.appendChild(spark);
+
+    setTimeout(() => {
+        spark.style.transform = "translateY(-20px)";
+        spark.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => {
+        spark.remove();
+    }, 800);
+});
+
+// little intro magic
+window.addEventListener("load", () => {
+    for(let i=0;i<20;i++){
+        setTimeout(spawnHeart, i * 100);
+    }
+});
+}
